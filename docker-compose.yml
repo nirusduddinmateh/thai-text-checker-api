@@ -1,0 +1,9 @@
+services:
+  thai-text-checker-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: thai-text-checker-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
