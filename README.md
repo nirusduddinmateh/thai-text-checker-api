@@ -73,6 +73,12 @@ Run with Docker Compose:
 docker compose up -d --build
 ```
 
+Use a custom host port when `8000` is already occupied:
+
+```bash
+APP_PORT=18000 docker compose up -d --build
+```
+
 ## Portainer
 
 You do not need to upload the project to Git first unless you want Portainer to deploy directly from a Git repository.
@@ -93,8 +99,20 @@ services:
       dockerfile: Dockerfile
     container_name: thai-text-checker-api
     ports:
-      - "8000:8000"
+      - "${APP_PORT:-18000}:8000"
     restart: unless-stopped
+```
+
+If port `8000` on the host may conflict with another service, set an environment variable in Portainer Stack:
+
+```text
+APP_PORT=18000
+```
+
+Then call the API using the chosen host port, for example:
+
+```text
+http://YOUR-SERVER-IP:18000/health
 ```
 
 If your Portainer host cannot build images from local source, then the practical path is:
