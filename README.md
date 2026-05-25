@@ -12,6 +12,7 @@ Python FastAPI service for checking Thai spelling issues and suggesting correcti
 - Auto-correction endpoint for high-confidence replacements
 - CORS enabled for Angular, Laravel, ERP, and other frontend clients
 - Health check endpoint
+- HTML playground at `/` and Swagger docs at `/docs`
 
 ## Project Structure
 
@@ -134,6 +135,14 @@ Example response:
   "status": "ok"
 }
 ```
+
+### GET /
+
+Open a simple HTML playground in the browser for trying the API without curl or Postman.
+
+### GET /docs
+
+Open Swagger UI for interactive API documentation.
 
 ### POST /api/check
 
